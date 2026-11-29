@@ -21,7 +21,7 @@ roles, reglas de negocio, persistencia versionada y stack contenerizado.
 - **SQLAlchemy 2** + **Alembic** (migraciones y seeders)
 - **SQLite** en local / **PostgreSQL 16** en Docker
 - **Argon2id** para contraseñas y **JWT (HS256)** para tokens
-- **pytest** + **pytest-cov** (44 pruebas, 90 % de cobertura)
+- **pytest** + **pytest-cov** (48 pruebas, 90 % de cobertura)
 - **Ruff** (linter y formato) + **GitHub Actions** (CI)
 - **Docker Compose**: API + PostgreSQL + Adminer + Mailpit
 
@@ -234,11 +234,11 @@ ruff format --check .
 
 | Tipo | Cantidad | Archivo |
 |---|---|---|
-| Unitarias (dominio y contraseñas) | 7 | `tests/test_unit_reglas.py` |
-| Integración (auth, reservas, salas y seguridad) | 34 | `tests/test_integracion_auth.py`, `tests/test_integracion_reservas.py`, `tests/test_seguridad.py` |
-| End-to-end | 3 | `tests/test_e2e.py` |
+| Unitarias (dominio y contraseñas) | 7 | `tests/unit/test_reglas.py` |
+| Integración (auth, reservas, seguridad y recuperación avanzada) | 38 | `tests/integration/test_auth.py`, `tests/integration/test_reservas.py`, `tests/integration/test_seguridad.py`, `tests/integration/test_recuperacion_avanzada.py` |
+| End-to-end | 3 | `tests/e2e/test_flujos.py` |
 
-Resultado actual: **44 pruebas aprobadas, 90 % de cobertura**.
+Resultado actual: **48 pruebas aprobadas, 90 % de cobertura**.
 El CI (`.github/workflows/ci.yml`) ejecuta linter, formato, pruebas con
 `--cov-fail-under=85` y build de la imagen Docker en cada push y PR.
 
@@ -280,11 +280,13 @@ tests_manual/               # Colecciones .http e informe de evidencias
 - **Sin frontend:** la pauta no lo solicita; la comprobación se hace con Swagger.
 - **Correo:** se usa **Mailpit** en lugar de un SMTP real para que la
   recuperación sea demostrable y reproducible sin credenciales externas.
-- **Despliegue en Kubero:** no fue solicitado por el docente en esta sección;
-  el proyecto queda contenerizado y listo para cualquier PaaS. Se documenta la
-  decisión para que no se interprete como un requisito omitido.
-- **Recuperación en producción:** `EXPONER_ENLACE_RECUPERACION=false` evita que
-  el enlace se filtre en la respuesta JSON.
+- **Despliegue en Kubero:** la versión final está desplegada en Kubero UCT en
+  `https://api-kubero.inf.uct.cl`. El pipeline `backend-2026-grupo-06` tiene la
+  fase `production` con la app `api`, imagen publicada en ghcr.io y addon de
+  PostgreSQL persistente. Ver `docs/despliegue-kubero.md`.
+- **Recuperación en el entorno de prueba:** `EXPONER_ENLACE_RECUPERACION=true`
+  permite entregar el enlace por JSON, opción admitida por la pauta 5.6. Los
+  tokens se ocultan en las evidencias.
 
 ## 12. Historial de versiones
 

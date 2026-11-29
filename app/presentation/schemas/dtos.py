@@ -353,8 +353,8 @@ class MensajeOut(BaseModel):
 
 
 class ErrorDetalle(BaseModel):
-    code: str = Field(examples=["RESOURCE_NOT_FOUND"])
-    message: str = Field(examples=["No existe una sala con ID 999."])
+    code: str = Field(examples=["UNAUTHORIZED"])
+    message: str = Field(examples=["El error depende del código y del endpoint consultado."])
     details: list = Field(default_factory=list)
 
 

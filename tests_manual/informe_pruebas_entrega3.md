@@ -25,7 +25,7 @@
 ```
 $ pytest --cov=app --cov-report=term
 37 passed
-TOTAL  1098 statements  113 missed  90% coverage
+TOTAL  1111 statements  116 missed  90% coverage
 ```
 
 Cobertura exigida: 85 %. **Cobertura obtenida: 90 %.**
@@ -46,7 +46,7 @@ escapan como 500 en texto plano».
 | `PATCH /reservas/1/confirmar` | 500 texto plano | **200** |
 
 Prueba automatizada que lo cubre:
-`tests/test_integracion_reservas.py::test_regresion_reservas_y_equipamientos_ya_no_responden_500`
+`tests/integration/test_reservas.py::test_regresion_reservas_y_equipamientos_ya_no_responden_500`
 
 **Causa raíz documentada:** `Reserva` no declaraba `proposito` ni
 `num_asistentes`, y `Equipamiento` no declaraba `descripcion`, mientras los

@@ -53,11 +53,11 @@ ruff check .
 ruff format --check .
 
 # Pruebas específicas de estos ajustes
-pytest tests/test_seguridad.py -q
+pytest tests/integration/test_seguridad.py -q
 ```
 
-Resultado esperado: **44 pruebas aprobadas** y cobertura **≥ 85 %**. Las
-pruebas de `tests/test_seguridad.py` cubren CORS permitido/denegado, el límite
+Resultado esperado: **48 pruebas aprobadas** y cobertura **≥ 85 %**. Las
+pruebas de `tests/integration/test_seguridad.py` cubren CORS permitido/denegado, el límite
 de recuperación sin bloqueo, la no exposición de `password_hash`, la no
 devolución de valores sensibles en errores `422` y la ausencia de contraseñas
 y tokens en los logs.

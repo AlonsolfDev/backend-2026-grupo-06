@@ -15,7 +15,7 @@ salida, errores HTTP, evidencias ni logs.
 | `RecuperacionRespuesta` | El enlace solo se incluye si `EXPONER_ENLACE_RECUPERACION=true` (dev/test) | `app/application/services/auth_service.py` |
 
 Las respuestas de `/auth/me` y `/usuarios` se comprueban en
-`tests/test_seguridad.py::test_respuestas_de_usuarios_no_incluyen_password_hash`.
+`tests/integration/test_seguridad.py::test_respuestas_de_usuarios_no_incluyen_password_hash`.
 
 ## 2. Errores HTTP
 
@@ -29,7 +29,7 @@ Las respuestas de `/auth/me` y `/usuarios` se comprueban en
   contraseña recibidos.
 
 Prueba:
-`tests/test_seguridad.py::test_validacion_no_ecoa_la_password_en_la_respuesta`.
+`tests/integration/test_seguridad.py::test_validacion_no_ecoa_la_password_en_la_respuesta`.
 
 ## 3. Logs
 
@@ -41,8 +41,8 @@ Prueba:
 | `app/infrastructure/seeders/seed.py` | Usuarios demo y aviso de credenciales en README | Ya no imprime la contraseña demo |
 
 Pruebas:
-`tests/test_seguridad.py::test_login_fallido_no_registra_la_password_en_logs` y
-`tests/test_seguridad.py::test_recuperacion_no_registra_el_token_en_logs`.
+`tests/integration/test_seguridad.py::test_login_fallido_no_registra_la_password_en_logs` y
+`tests/integration/test_seguridad.py::test_recuperacion_no_registra_el_token_en_logs`.
 
 ## 4. Configuración y repositorio
 
@@ -62,7 +62,7 @@ Pruebas:
 
 ```bash
 # 1. Pruebas específicas
-pytest tests/test_seguridad.py -q
+pytest tests/integration/test_seguridad.py -q
 
 # 2. Búsqueda de valores sensibles en el código propio
 rg -n "password_hash|refresh_token|access_token|SECRET_KEY|SMTP_PASSWORD" app
