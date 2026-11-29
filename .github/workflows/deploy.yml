@@ -16,6 +16,6 @@ jobs:
     steps:
       - name: Reiniciar api en Kubero
         run: |
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X GET \
+          curl -fsS -o /dev/null -w "HTTP %{http_code}\n" -X GET \
             "https://kubero.inf.uct.cl/api/apps/backend-2026-grupo-06/production/api/restart" \
             -H "Authorization: Bearer ${{ secrets.KUBERO_TOKEN }}"
