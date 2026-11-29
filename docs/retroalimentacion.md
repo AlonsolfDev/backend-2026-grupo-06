@@ -119,7 +119,7 @@ están actualizados con la versión final entregada.
 |---|---|---|
 | Nuevo informe de pruebas con resultados de la versión actual | `tests_manual/informe_pruebas_entrega3.md` | `a152ad4` (`docs(pruebas): informe de evidencias y colecciones http`) |
 | Colecciones `.http` actualizadas con login y endpoints nuevos | `tests_manual/*.http` | `a152ad4` |
-| Suite automatizada reproducible (48 pruebas) | `tests/unit/`, `tests/integration/`, `tests/e2e/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041`, `226f774` |
+| Suite automatizada reproducible (48 pruebas) | `tests/unit/`, `tests/integration/`, `tests/e2e/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041`, `5b7d0df` |
 
 Las capturas del informe anterior se conservan como histórico; el informe nuevo
 indica qué captura corresponde a cada caso y con qué comando se reproduce.
@@ -159,7 +159,7 @@ despliegue efectivo en Kubero (`https://api-kubero.inf.uct.cl`).
 | 401 vs 403 y dos perfiles | `dependencies.get_current_user` / `require_admin` | `e4e47ea` | `test_e2e_matriz_de_permisos_401_403_200` |
 | Dockerfile + compose con API, BD, visor y volumen | `Dockerfile`, `compose.yaml` | `74d9e73` (`build: Dockerfile, compose con PostgreSQL, Adminer y Mailpit`) | `docker compose up --build` |
 | CI con linter, formato, pruebas y build | `.github/workflows/ci.yml` | `d14ab49` (`ci: workflow de lint, pruebas con cobertura y build`) | pestaña Actions |
-| Pruebas 6+6+3 y cobertura 85 % | `tests/unit/`, `tests/integration/`, `tests/e2e/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041`, `226f774` | 48 pruebas, 90 % |
+| Pruebas 6+6+3 y cobertura 85 % | `tests/unit/`, `tests/integration/`, `tests/e2e/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041`, `5b7d0df` | 48 pruebas, 90 % |
 
 ---
 
