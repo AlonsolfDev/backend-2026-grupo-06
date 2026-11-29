@@ -107,7 +107,7 @@ Con token de administrador en Swagger (`Authorize`):
 
 > «`docker compose` levanta cuatro servicios: API, PostgreSQL, Adminer y
 > Mailpit, con volumen persistente. El CI de GitHub Actions ejecuta Ruff,
-> formato, 37 pruebas con 89 % de cobertura y el build de la imagen; si algo
+> formato, 44 pruebas con 90 % de cobertura y el build de la imagen; si algo
 > falla, el PR no se puede integrar.»
 
 **Mostrar:** `compose.yaml`, pestaña **Actions** en GitHub, salida de `pytest`.
