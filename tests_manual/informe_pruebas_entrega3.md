@@ -25,10 +25,10 @@
 ```
 $ pytest --cov=app --cov-report=term
 37 passed
-TOTAL  1075 statements  113 missed  89% coverage
+TOTAL  1098 statements  113 missed  90% coverage
 ```
 
-Cobertura exigida: 85 %. **Cobertura obtenida: 89 %.**
+Cobertura exigida: 85 %. **Cobertura obtenida: 90 %.**
 
 ---
 
@@ -161,22 +161,27 @@ v5.5.1 sobre Windows. Resultado:
 
 ---
 
-## 5. Evidencia pendiente de captura
+## 5. Evidencia capturada
 
-Las capturas deben regenerarse sobre **esta** versión. Lista mínima para la
-entrega (12 imágenes):
+Las 12 imágenes se guardaron en `tests_manual/capturas_entrega3/` sobre la
+versión final. Los casos 01, 02, 06, 07, 10 y 11 se tomaron desde la URL
+pública de Kubero (`https://api-kubero.inf.uct.cl`); el 08 y el 09 usan el
+stack local porque el canal de correo es Mailpit.
 
-1. `GET /` operativo.
-2. Swagger con las 31 operaciones.
-3. `GET /reservas` 200 (prueba del 500 corregido).
-4. `GET /equipamientos` 200.
-5. Login 200 con tokens.
-6. `GET /auth/me` 200.
-7. Refresh reutilizado 401.
-8. Correo de recuperación en Mailpit.
-9. Enlace de recuperación usado dos veces 401.
-10. 403 por rol insuficiente.
-11. Equipo dañado impidiendo confirmar (400).
-12. Adminer mostrando las tablas.
+| Archivo | Caso | Resultado observado |
+|---|---|---|
+| `01-get-root.png` | `GET /` | 200, servicio operativo |
+| `02-swagger.png` | OpenAPI | 31 operaciones de negocio documentadas |
+| `03-reservas-200.png` | `GET /reservas` | 200 con `proposito` y `num_asistentes` |
+| `04-equipamientos-200.png` | `GET /equipamientos` | 200 con `descripcion` |
+| `05-login-200.png` | `POST /auth/login` | 200 con tokens (valores ocultos) |
+| `06-auth-me-200.png` | `GET /auth/me` | 200 con perfil de administrador |
+| `07-refresh-reutilizado-401.png` | `POST /auth/refresh` | 401 al reutilizar el refresh |
+| `08-correo-mailpit.png` | Recuperación | Correo en Mailpit (token del enlace oculto) |
+| `09-recuperacion-segundo-uso-401.png` | `POST /auth/recuperacion/restablecer` | 401 en el segundo uso |
+| `10-permisos-403.png` | `GET /usuarios` con rol docente | 403 `FORBIDDEN` |
+| `11-equipo-danado-400.png` | `PATCH /reservas/2/confirmar` | 400 por equipo dañado |
+| `12-adminer-tablas.png` | Adminer | 7 tablas visibles |
 
-Guardar en `tests_manual/capturas_entrega3/` con el número de caso en el nombre.
+En las capturas se ocultaron los tokens y secretos con franjas negras, según
+la pauta 5.6 y 5.10.
