@@ -71,7 +71,7 @@ alembic history
 
 1. `GET /reservas` → **200** con `proposito` y `num_asistentes`.
 2. `GET /equipamientos` → **200**.
-3. `pytest -q tests/test_integracion_reservas.py -k regresion` → 1 passed.
+3. `pytest -q tests/integration/test_reservas.py -k regresion` → 1 passed.
 
 **Frase clave:** «El error no era de base de datos: era el constructor del
 `dataclass`. Lo demuestra la prueba de regresión.»
@@ -107,7 +107,7 @@ Con token de administrador en Swagger (`Authorize`):
 
 > «`docker compose` levanta cuatro servicios: API, PostgreSQL, Adminer y
 > Mailpit, con volumen persistente. El CI de GitHub Actions ejecuta Ruff,
-> formato, 44 pruebas con 90 % de cobertura y el build de la imagen; si algo
+> formato, 48 pruebas con 90 % de cobertura y el build de la imagen; si algo
 > falla, el PR no se puede integrar.»
 
 **Mostrar:** `compose.yaml`, pestaña **Actions** en GitHub, salida de `pytest`.

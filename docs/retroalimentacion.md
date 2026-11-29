@@ -45,7 +45,7 @@ lanzaba `TypeError` y los 10 endpoints de reservas y equipamiento respondían
 
 | Cambio | Archivo | Commit | Evidencia |
 |---|---|---|---|
-| Declarar los 3 campos faltantes y las entidades de seguridad | `app/domain/entities.py` | `1b4c902` (`fix(dominio): completa Reserva, Equipamiento y Usuario`) | `tests/test_integracion_reservas.py::test_regresion_reservas_y_equipamientos_ya_no_responden_500` |
+| Declarar los 3 campos faltantes y las entidades de seguridad | `app/domain/entities.py` | `1b4c902` (`fix(dominio): completa Reserva, Equipamiento y Usuario`) | `tests/integration/test_reservas.py::test_regresion_reservas_y_equipamientos_ya_no_responden_500` |
 | Alinear mapper y modelo de usuario con las credenciales | `app/infrastructure/mappers/usuario_mapper.py`, `app/infrastructure/models/usuario_model.py` | `1b4c902` | suite de integración |
 
 **Antes:** `GET /reservas` → `500 Internal Server Error` (texto plano).
@@ -119,7 +119,7 @@ están actualizados con la versión final entregada.
 |---|---|---|
 | Nuevo informe de pruebas con resultados de la versión actual | `tests_manual/informe_pruebas_entrega3.md` | `a152ad4` (`docs(pruebas): informe de evidencias y colecciones http`) |
 | Colecciones `.http` actualizadas con login y endpoints nuevos | `tests_manual/*.http` | `a152ad4` |
-| Suite automatizada reproducible (44 pruebas) | `tests/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041` |
+| Suite automatizada reproducible (48 pruebas) | `tests/unit/`, `tests/integration/`, `tests/e2e/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041`, `5b7d0df` |
 
 Las capturas del informe anterior se conservan como histórico; el informe nuevo
 indica qué captura corresponde a cada caso y con qué comando se reproduce.
@@ -150,7 +150,7 @@ despliegue efectivo en Kubero (`https://api-kubero.inf.uct.cl`).
 
 | Requisito | Implementación | Commit | Evidencia |
 |---|---|---|---|
-| Registro y login | `POST /auth/registro`, `POST /auth/login` | `e4e47ea` | `tests/test_integracion_auth.py` |
+| Registro y login | `POST /auth/registro`, `POST /auth/login` | `e4e47ea` | `tests/integration/test_auth.py` |
 | Argon2id + contraseña de 12+ | `app/infrastructure/security/passwords.py` | `a97b693` (`feat(seguridad): Argon2id, JWT y refresh token opaco`) | `test_politica_de_password_y_hash_argon2id` |
 | Access JWT + refresh opaco con hash | `app/infrastructure/security/tokens.py` | `a97b693` | `test_refresh_rota_el_token_y_detecta_reutilizacion` |
 | Rotación y revocación | `POST /auth/refresh`, `POST /auth/logout` | `e4e47ea` | reutilización → 401 y cierre global |
@@ -159,7 +159,7 @@ despliegue efectivo en Kubero (`https://api-kubero.inf.uct.cl`).
 | 401 vs 403 y dos perfiles | `dependencies.get_current_user` / `require_admin` | `e4e47ea` | `test_e2e_matriz_de_permisos_401_403_200` |
 | Dockerfile + compose con API, BD, visor y volumen | `Dockerfile`, `compose.yaml` | `74d9e73` (`build: Dockerfile, compose con PostgreSQL, Adminer y Mailpit`) | `docker compose up --build` |
 | CI con linter, formato, pruebas y build | `.github/workflows/ci.yml` | `d14ab49` (`ci: workflow de lint, pruebas con cobertura y build`) | pestaña Actions |
-| Pruebas 6+6+3 y cobertura 85 % | `tests/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041` | 44 pruebas, 90 % |
+| Pruebas 6+6+3 y cobertura 85 % | `tests/unit/`, `tests/integration/`, `tests/e2e/` | `bd56e47`, `8e2fe48`, `8b294a1`, `caa14d8`, `d9e4041`, `5b7d0df` | 48 pruebas, 90 % |
 
 ---
 
