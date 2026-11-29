@@ -9,9 +9,9 @@ Tiempo: 10 minutos de presentación + 5 de preguntas. La persona sorteada opera 
 **Sistema de Reservas de Salas — Grupo 6 — ICINF1108**
 
 - Alonso Lantaño — coordinación, Docker, CI y documentación
-- Diego Vásquez — dominio, datos, migraciones y diagramas
-- Jesús Huentemil — seguridad, API, JWT y reglas de negocio
-- Tomás Mardones — pruebas, cobertura y evidencias
+- Diego Vásquez — seguridad, API, JWT y reglas de negocio
+- Tomás Mardones — dominio, datos, migraciones y diagramas
+- Jesús Huentemil — pruebas, cobertura y evidencias
 
 ---
 
