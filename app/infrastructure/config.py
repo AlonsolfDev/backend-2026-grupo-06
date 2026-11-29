@@ -6,6 +6,7 @@ en producción se sobreescriben con el archivo `.env` (ver `.env.example`).
 """
 
 import os
+from urllib.parse import quote_plus
 
 # --- Entorno -------------------------------------------------------------
 ENTORNO = os.getenv("ENTORNO", "dev").lower()
@@ -60,3 +61,31 @@ SMTP_PORT = int(os.getenv("SMTP_PORT", "1025"))
 SMTP_USUARIO = os.getenv("SMTP_USUARIO", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 SMTP_REMITENTE = os.getenv("SMTP_REMITENTE", "no-reply@reservas.uct.cl")
+
+
+# --- Base de datos ---------------------------------------------------------
+def construir_database_url() -> str:
+    """Devuelve la URL de conexión según el entorno.
+
+    Prioridad:
+    1. `DATABASE_URL` (local, Docker y pruebas).
+    2. Variables `PGHOST`/`PGPORT`/`PGUSER`/`PGPASSWORD`/`PGDATABASE`, que son
+       las que inyecta el addon de PostgreSQL de Kubero al conectar la app.
+    3. SQLite local como último recurso.
+    """
+    url = os.getenv("DATABASE_URL")
+    if url:
+        return url
+
+    host = os.getenv("PGHOST")
+    if host:
+        usuario = quote_plus(os.getenv("PGUSER", "postgres"))
+        clave = quote_plus(os.getenv("PGPASSWORD", ""))
+        puerto = os.getenv("PGPORT", "5432")
+        nombre = os.getenv("PGDATABASE", "postgres")
+        return f"postgresql+psycopg://{usuario}:{clave}@{host}:{puerto}/{nombre}"
+
+    return "sqlite:///./reservas.db"
+
+
+DATABASE_URL = construir_database_url()
